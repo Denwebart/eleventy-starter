@@ -13,6 +13,9 @@ The starter intentionally ships with a minimal skeleton: a base layout, placehol
 page, and a test favicon. A self-hosted Nunito font is included as a working example; project-specific images and page
 content are not included — add what you need for each new project.
 
+The production build in `dist/` is a clean, self-contained HTML template: formatted HTML, minified CSS, and copied
+assets. It can be opened directly, deployed as a static site, or integrated into Laravel or Symfony.
+
 ## Table of Contents
 
 - [Features](#features)
@@ -20,7 +23,7 @@ content are not included — add what you need for each new project.
 - [Requirements](#requirements)
 - [Getting Started](#getting-started)
 - [Scripts](#scripts)
-- [Using This as a Starter](#using-this-as-a-starter)
+- [Creating a New Project](#creating-a-new-project)
 - [Project Structure](#project-structure)
   - [Where to put files](#where-to-put-files)
 - [How It Works](#how-it-works)
@@ -38,6 +41,7 @@ content are not included — add what you need for each new project.
   - [Change the dev server port or network exposure](#change-the-dev-server-port-or-network-exposure)
   - [Replace the test favicon](#replace-the-test-favicon)
 - [Build Output and Deployment](#build-output-and-deployment)
+- [Integrating with Laravel or Symfony](#integrating-with-laravel-or-symfony)
 - [Troubleshooting](#troubleshooting)
 - [License](#license)
 
@@ -60,6 +64,8 @@ content are not included — add what you need for each new project.
 - **Self-hosted Nunito font** — woff2 files in `src/fonts/Nunito/` with `@font-face` rules in `src/css/style.css`.
 - **Ready asset folders** — `src/fonts/`, `src/images/`, and `src/js/` are pre-created and copied to `dist/`
   automatically.
+- **Clean HTML handoff** — `dist/` contains formatted HTML, minified CSS, and copied assets ready for integration into
+  Laravel or Symfony.
 - **Zed project settings** included (`.zed/settings.json`) for Prettier formatting on save.
 
 ## Tech Stack
@@ -142,22 +148,100 @@ The production build:
 | `pnpm format`       | Format the project with Prettier                               |
 | `pnpm format:check` | Check formatting with Prettier (useful for CI)                 |
 
-## Using This as a Starter
+## Creating a New Project
 
-When creating a new project from this boilerplate:
+Follow these steps to start a new project from this boilerplate.
 
-1. Update `name`, `description`, and `keywords` in `package.json` (and `version` if needed).
-2. Update the default `title` in `src/_includes/layouts/base.html` and the `<html lang="...">` attribute.
-3. Replace the test favicon (`src/favicon.svg` and `src/favicon.ico`) — see
-   [Replace the test favicon](#replace-the-test-favicon).
-4. Add your markdown/HTML pages under `src/`, partials under `src/_includes/partials/`, and layouts under
-   `src/_includes/layouts/`.
-5. Add your files to the ready-made folders (`src/images/`, `src/fonts/`, `src/js/`) — passthrough copy is already
-   configured. The included Nunito font is only an example — replace or remove it if your project uses another font. See
-   [Use images and static assets](#use-images-and-static-assets), [Add custom JavaScript](#add-custom-javascript), and
-   [Add or change fonts](#add-or-change-fonts).
-6. Keep `dist/` out of version control (already ignored) and delete the demo content from `src/index.html`.
-7. Run `pnpm format` and `pnpm format:check` before committing.
+### 1. Copy the boilerplate
+
+**Option A — GitHub template.** If the repository is marked as a template, click **Use this template** on GitHub and
+create a new repository.
+
+**Option B — clone and reset Git history:**
+
+```bash
+git clone https://github.com/Denwebart/eleventy-starter.git my-project
+cd my-project
+rm -rf .git
+git init
+```
+
+On Windows PowerShell, replace `rm -rf .git` with:
+
+```powershell
+Remove-Item -Recurse -Force .git
+git init
+```
+
+You can also copy the folder manually, excluding `node_modules/`, `dist/`, and `.git/`.
+
+### 2. Install dependencies
+
+Requires Node.js >= 20.19 and pnpm.
+
+```bash
+pnpm install
+```
+
+### 3. Start the development server
+
+```bash
+pnpm dev
+```
+
+Open <http://localhost:8080>. Eleventy also prints local network URLs for testing on other devices.
+
+### 4. Customize the project basics
+
+- `package.json` — update `name`, `description`, and `keywords` (and `version` if needed).
+- `src/_includes/layouts/base.html` — update `<html lang="...">` and the default `title`.
+- `src/index.html` — replace the demo content with your home page.
+- `src/favicon.svg` and `src/favicon.ico` — replace with your icons (keep the same file names) — see
+  [Replace the test favicon](#replace-the-test-favicon).
+- `src/fonts/Nunito/` — keep the example font or replace/remove it; update `@font-face`, `@layer base`, and
+  `--font-sans` in `src/css/style.css` — see [Add or change fonts](#add-or-change-fonts).
+- `src/css/style.css` — add your Tailwind theme tokens, utilities, and base styles.
+
+### 5. Add pages, partials, and assets
+
+- **Pages**: create `.html` files under `src/` (outside `_includes/`) with front matter:
+
+  ```html
+  ---
+  layout: base.html
+  title: About
+  ---
+  
+  <section class="container mx-auto px-4 py-8">
+    <h1 class="text-3xl font-bold">About</h1>
+  </section>
+  ```
+
+- **Partials**: put reusable fragments in `src/_includes/partials/` and include them with
+  `{% include "partials/hero.html" %}`.
+- **Layouts**: put layouts in `src/_includes/layouts/` and reference them via front matter `layout: base.html`.
+- **Assets**: put images in `src/images/`, scripts in `src/js/`, and fonts in `src/fonts/<Family>/` — passthrough copy
+  is already configured. See [Where to put files](#where-to-put-files).
+
+### 6. Build the project
+
+```bash
+pnpm build
+```
+
+The finished HTML template is written to `dist/`: formatted HTML, minified CSS, and copied assets. Run `pnpm format` to
+format the source files with Prettier before committing.
+
+### 7. Connect your own Git repository
+
+If you removed the original `.git` directory:
+
+```bash
+git add .
+git commit -m "Initial commit"
+git remote add origin <your-repository-url>
+git push -u origin main
+```
 
 ## Project Structure
 
@@ -488,7 +572,8 @@ them. If browsers keep showing the old icon, hard-refresh or clear the favicon c
 
 ## Build Output and Deployment
 
-Run `pnpm build` to produce a self-contained static site in `dist/`:
+Run `pnpm build` to produce a self-contained static site in `dist/` — this is the final clean HTML template for handoff
+or integration:
 
 ```text
 dist/
@@ -506,6 +591,8 @@ dist/
 - `dist/css/style.css` is minified.
 - `dist/index.html` (and any other generated HTML) is formatted by Prettier using the project config.
 - All links and asset URLs are relative, so `dist/` can be opened directly from disk or hosted at any path.
+- `dist/` is ready to be integrated into a backend project — see
+  [Integrating with Laravel or Symfony](#integrating-with-laravel-or-symfony).
 
 Deployment settings for common static hosts:
 
@@ -516,6 +603,65 @@ Deployment settings for common static hosts:
 
 > Note: if you add a `site.webmanifest`, use relative icon paths so it keeps working when the site is opened from disk
 > or deployed under a subpath.
+
+## Integrating with Laravel or Symfony
+
+The intended workflow for Laravel/Symfony projects is: build the complete static template in this boilerplate, then
+integrate the clean output from `dist/` into the backend application.
+
+1. **Copy assets into `public/`.** Preserve the same relative layout so the CSS font URLs (`../fonts/...`) keep working:
+
+   ```text
+   public/
+   ├── css/style.css
+   ├── fonts/...
+   ├── images/...
+   ├── favicon.ico
+   └── favicon.svg
+   ```
+
+2. **Convert templates from Nunjucks to Blade or Twig.** Eleventy-specific syntax does not exist in the backend:
+
+   | Eleventy / Nunjucks                           | Laravel Blade                           | Symfony Twig                                     |
+   | --------------------------------------------- | --------------------------------------- | ------------------------------------------------ |
+   | `layout: base.html` + `{{ content \| safe }}` | `@extends('layouts.base')` + `@section` | `{% extends 'layouts/base.html.twig' %}` + block |
+   | `{% include "partials/header.html" %}`        | `@include('partials.header')`           | `{% include 'partials/header.html.twig' %}`      |
+   | `{{ title }}`                                 | `{{ $title }}`                          | `{{ title }}`                                    |
+   | `{{ page \| rootPath }}css/style.css`         | `{{ asset('css/style.css') }}`          | `{{ asset('css/style.css') }}`                   |
+   | `{% if ... %}` / `{% for ... %}`              | `@if` / `@foreach`                      | `{% if %}` / `{% for %}`                         |
+
+3. **Replace asset paths.** Change every `{{ page | rootPath }}...` occurrence to `asset('...')` (available in both
+   Laravel Blade and Symfony Twig, and in Symfony Twig with the Asset component).
+4. **Choose how to handle Tailwind CSS:**
+   - Quick option: copy the built `dist/css/style.css` into `public/css/style.css` (no build step in the backend).
+   - Recommended option: copy `src/css/style.css` (Tailwind v4 entry and `@theme`) into the backend and build it with
+     Vite (Laravel) or AssetMapper/Encore (Symfony). If a bundler moves font files, update the `@font-face` URLs.
+5. **Wire the favicon** with `asset('favicon.ico')` and `asset('favicon.svg')` in the backend layout.
+6. **Make the backend the single source of truth.** After integration, edit Blade/Twig templates rather than keeping two
+   copies in sync; keep this Eleventy project only as a design/prototype stage.
+
+Minimal Laravel layout example:
+
+```blade
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@yield('title', 'My Site')</title>
+    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any" />
+    <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml" />
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}" />
+  </head>
+  <body>
+    @include('partials.header')
+
+    <main>@yield('content')</main>
+
+    @include('partials.footer')
+  </body>
+</html>
+```
 
 ## Troubleshooting
 
