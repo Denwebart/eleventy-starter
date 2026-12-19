@@ -5,9 +5,13 @@
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D20.19-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
 [![pnpm](https://img.shields.io/badge/pnpm-10-ffca28?logo=pnpm&logoColor=black)](https://pnpm.io/)
 
-A clean, minimal starter for building static websites with **Eleventy 3**, **Tailwind CSS v4**, and **Nunjucks**.
+A clean, minimal boilerplate for building static websites with **Eleventy 3**, **Tailwind CSS v4**, and **Nunjucks**.
 Templates live in plain `.html` files with front matter, Tailwind is compiled in parallel with Eleventy during
 development, and production builds emit minified CSS ready for any static host.
+
+The starter intentionally ships with a minimal skeleton: a base layout, placeholder header/footer partials, a demo home
+page, and a test favicon. A self-hosted Nunito font is included as a working example; project-specific images and page
+content are not included — add what you need for each new project.
 
 ## Table of Contents
 
@@ -16,7 +20,9 @@ development, and production builds emit minified CSS ready for any static host.
 - [Requirements](#requirements)
 - [Getting Started](#getting-started)
 - [Scripts](#scripts)
+- [Using This as a Starter](#using-this-as-a-starter)
 - [Project Structure](#project-structure)
+  - [Where to put files](#where-to-put-files)
 - [How It Works](#how-it-works)
   - [Eleventy configuration](#eleventy-configuration)
   - [Tailwind CSS and theme](#tailwind-css-and-theme)
@@ -26,10 +32,11 @@ development, and production builds emit minified CSS ready for any static host.
   - [Add a new page](#add-a-new-page)
   - [Add a partial](#add-a-partial)
   - [Use images and static assets](#use-images-and-static-assets)
-  - [Use JavaScript](#use-javascript)
+  - [Add custom JavaScript](#add-custom-javascript)
   - [Add or change fonts](#add-or-change-fonts)
   - [Customize the Tailwind theme](#customize-the-tailwind-theme)
   - [Change the dev server port or network exposure](#change-the-dev-server-port-or-network-exposure)
+  - [Replace the test favicon](#replace-the-test-favicon)
 - [Build Output and Deployment](#build-output-and-deployment)
 - [Troubleshooting](#troubleshooting)
 - [License](#license)
@@ -45,12 +52,14 @@ development, and production builds emit minified CSS ready for any static host.
   `file://`, from a domain root, or from a subpath.
 - **LAN access for device testing** — the dev server prints local network URLs (`showAllHosts: true`) and listens on all
   interfaces.
-- **Self-hosted Nunito font** — `woff2` files with `@font-face` declarations in `src/css/style.css` and relative
-  `../fonts/...` URLs.
 - **Tailwind class sorting on save** — Prettier with `prettier-plugin-tailwindcss`, `prettier-plugin-classnames`, and
   `prettier-plugin-merge`.
 - **Consistent generated HTML** — an Eleventy transform formats output HTML with the project Prettier configuration.
-- **Passthrough assets** — `src/images/` and `src/fonts/` are copied into `dist/`.
+- **Proper test favicon** — generic placeholder `favicon.svg` + `favicon.ico` copied to `dist/` and linked in the base
+  layout.
+- **Self-hosted Nunito font** — woff2 files in `src/fonts/Nunito/` with `@font-face` rules in `src/css/style.css`.
+- **Ready asset folders** — `src/fonts/`, `src/images/`, and `src/js/` are pre-created and copied to `dist/`
+  automatically.
 - **Zed project settings** included (`.zed/settings.json`) for Prettier formatting on save.
 
 ## Tech Stack
@@ -133,6 +142,23 @@ The production build:
 | `pnpm format`       | Format the project with Prettier                               |
 | `pnpm format:check` | Check formatting with Prettier (useful for CI)                 |
 
+## Using This as a Starter
+
+When creating a new project from this boilerplate:
+
+1. Update `name`, `description`, and `keywords` in `package.json` (and `version` if needed).
+2. Update the default `title` in `src/_includes/layouts/base.html` and the `<html lang="...">` attribute.
+3. Replace the test favicon (`src/favicon.svg` and `src/favicon.ico`) — see
+   [Replace the test favicon](#replace-the-test-favicon).
+4. Add your markdown/HTML pages under `src/`, partials under `src/_includes/partials/`, and layouts under
+   `src/_includes/layouts/`.
+5. Add your files to the ready-made folders (`src/images/`, `src/fonts/`, `src/js/`) — passthrough copy is already
+   configured. The included Nunito font is only an example — replace or remove it if your project uses another font. See
+   [Use images and static assets](#use-images-and-static-assets), [Add custom JavaScript](#add-custom-javascript), and
+   [Add or change fonts](#add-or-change-fonts).
+6. Keep `dist/` out of version control (already ignored) and delete the demo content from `src/index.html`.
+7. Run `pnpm format` and `pnpm format:check` before committing.
+
 ## Project Structure
 
 ```text
@@ -152,18 +178,37 @@ The production build:
     │   ├── layouts/
     │   │   └── base.html      # Base HTML layout
     │   └── partials/
-    │       ├── header.html    # Header partial
-    │       └── footer.html    # Footer partial
+    │       ├── header.html    # Header placeholder partial
+    │       └── footer.html    # Footer placeholder partial
     ├── css/
-    │   └── style.css          # Tailwind CSS entry point, theme and fonts
+    │   └── style.css          # Tailwind CSS entry point
     ├── fonts/
-    │   └── Nunito/            # Self-hosted Nunito woff2 files
+    │   └── Nunito/            # Self-hosted Nunito font files (copied to dist/fonts/)
     ├── images/
-    │   ├── favicon/           # Favicons and site.webmanifest
-    │   └── ...                # Other static images
-    ├── favicon.svg            # Source SVG favicon
-    └── index.html             # Home page
+    │   └── .gitkeep           # Put images here (copied to dist/images/)
+    ├── js/
+    │   └── .gitkeep           # Put custom scripts here (copied to dist/js/)
+    ├── favicon.ico            # Test favicon (ICO fallback)
+    ├── favicon.svg            # Test favicon (SVG)
+    └── index.html             # Demo home page
 ```
+
+### Where to put files
+
+| What       | Put files in                         | Output                |
+| ---------- | ------------------------------------ | --------------------- |
+| Images     | `src/images/`                        | `dist/images/`        |
+| Fonts      | `src/fonts/<Family>/`                | `dist/fonts/`         |
+| JavaScript | `src/js/`                            | `dist/js/`            |
+| CSS        | `src/css/style.css`                  | `dist/css/style.css`  |
+| Pages      | `src/*.html`                         | `dist/`               |
+| Partials   | `src/_includes/partials/`            | included into pages   |
+| Layouts    | `src/_includes/layouts/`             | used via front matter |
+| Favicon    | `src/favicon.svg`, `src/favicon.ico` | `dist/`               |
+
+The `images` and `js` folders contain a `.gitkeep` placeholder so Git tracks the empty folders; `src/fonts/` includes
+the Nunito font as a working example. Passthrough copy is already enabled for all three folders, and `.gitkeep` files
+are not copied to `dist/`.
 
 Generated output is written to `dist/` (ignored by Git):
 
@@ -172,9 +217,11 @@ dist/
 ├── index.html
 ├── css/
 │   └── style.css              # Minified Tailwind CSS
-├── fonts/
-│   └── Nunito/                # Copied from src/fonts/ via passthrough
-└── images/                    # Copied from src/images/ via passthrough
+├── fonts/                     # Copied from src/fonts/ (Nunito included)
+├── images/                    # Created when src/images/ has files
+├── js/                        # Created when src/js/ has files
+├── favicon.ico
+└── favicon.svg
 ```
 
 ## How It Works
@@ -189,7 +236,9 @@ dist/
   - `port: 8080` — starting port.
   - `showAllHosts: true` — prints local network URLs for testing from other devices.
   - `watch: ['dist/css/**/*.css']` — triggers live reload when Tailwind rewrites the stylesheet.
-- **Passthrough copy** — `src/images` and `src/fonts` are copied as-is to `dist/images` and `dist/fonts`.
+- **Passthrough copy** — `src/images/`, `src/fonts/`, and `src/js/` are copied to `dist/images/`, `dist/fonts/`, and
+  `dist/js/` (dotfiles are excluded, so `.gitkeep` placeholders are not emitted). The favicon files (`src/favicon.ico`,
+  `src/favicon.svg`) are copied to the `dist/` root.
 - **`rootPath` filter** — computes a relative prefix based on the current page depth. Use it for every asset link in
   templates:
   ```html
@@ -206,42 +255,28 @@ dist/
 `src/css/style.css` is the single Tailwind entry point. In Tailwind v4 the configuration is CSS-first, so there is no
 `tailwind.config.js`.
 
-Current contents include:
-
-- `@import 'tailwindcss';` — loads Tailwind v4.
-- `@utility container { ... }` — custom container utility (centered, horizontal padding).
-- `@layer base` — sets `body` font to `Nunito, system-ui, sans-serif`.
-- `@layer utilities` — helper classes and keyframe animations (`movebounce`, `moveleftbounce`, `rotate`, `fadeInDown`)
-  plus `[x-cloak]` and `.expand-hover-area`.
-- `@font-face` declarations for Nunito with relative URLs:
-
-  ```css
-  @font-face {
-    font-family: 'Nunito';
-    src: url('../fonts/Nunito/Nunito-Regular.woff2') format('woff2');
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
-  }
-  ```
-
-  The compiled stylesheet lives at `dist/css/style.css`, so `../fonts/...` resolves to `dist/fonts/...`. Relative URLs
-  are intentional: they work when `dist/index.html` is opened directly from disk, when served from the domain root, and
-  when deployed under a subpath. Do not change them to `/fonts/...`.
-
-- CSS is compiled with `@tailwindcss/cli` using `--minify` in both `dev:css` and `build:css`, producing a single-line
-  minified `dist/css/style.css`.
-
-To customize the theme, add tokens to a `@theme` block in `src/css/style.css`:
+The starter stylesheet is intentionally minimal:
 
 ```css
-@theme {
-  --color-brand-500: oklch(0.72 0.15 240);
-  --font-sans: 'Nunito', system-ui, sans-serif;
-}
+@import 'tailwindcss';
+
+/*
+ * Tailwind CSS v4 uses CSS-first configuration.
+ * Add your theme tokens, custom utilities, and base styles here, for example:
+ *
+ * @theme {
+ *   --color-brand-500: oklch(0.72 0.15 240);
+ *   --font-sans: 'Inter', system-ui, sans-serif;
+ * }
+ */
 ```
 
-Tokens become Tailwind utilities (`bg-brand-500`, `font-sans`, etc.).
+- Use `@theme` to define design tokens (colors, fonts, spacing, animations, etc.). Tokens become Tailwind utilities
+  (`bg-brand-500`, `font-sans`, …).
+- Use `@utility` for custom utilities and `@layer base` / `@layer components` for base styles and component classes.
+- CSS is compiled with `@tailwindcss/cli` using `--minify` in both `dev:css` and `build:css`, producing a single-line
+  minified `dist/css/style.css`.
+- The demo templates use Tailwind's built-in utilities (`container mx-auto px-4`) without custom CSS.
 
 ### Prettier and Tailwind class sorting
 
@@ -307,9 +342,9 @@ layout: base.html
 title: About
 ---
 
-<div class="container">
+<section class="container mx-auto px-4 py-8">
   <h1 class="text-3xl font-bold">About</h1>
-</div>
+</section>
 ```
 
 Eleventy outputs it as `dist/about/index.html`, available at `/about/`. The `rootPath` filter automatically handles
@@ -335,58 +370,68 @@ Partials share the current template context, so they can access page data such a
 
 ### Use images and static assets
 
-1. Place files inside `src/images/` (or `src/fonts/` for fonts). Everything is copied to `dist/images/` (or
-   `dist/fonts/`) by passthrough copy.
-2. Reference images in templates with the `rootPath` filter:
+Put your image files into `src/images/`. They are copied to `dist/images/` automatically — no config changes needed.
+
+Reference them in templates with the `rootPath` filter:
 
 ```html
-<img src="{{ page | rootPath }}images/photo.jpg" alt="Description" />
+<img src="{{ page | rootPath }}images/photo.jpg" alt="Description" width="800" height="600" loading="lazy" />
 ```
 
-Subdirectories inside `src/images/` are preserved; for example `src/images/logo/logo-dark.svg` becomes
-`dist/images/logo/logo-dark.svg`.
+- Subdirectories are preserved: `src/images/logo/logo-dark.svg` → `dist/images/logo/logo-dark.svg`.
+- Prefer SVG for logos and simple shapes; optimize PNG/JPEG/WebP before committing.
+- Set `width` and `height` (or `aspect-ratio`) to avoid layout shift, and use `loading="lazy"` for images below the
+  fold.
 
-### Use JavaScript
+### Add custom JavaScript
 
-JavaScript passthrough is not enabled by default because the starter contains no JS assets. To add client-side scripts:
+Put your script files into `src/js/` (for example `src/js/main.js`). They are copied to `dist/js/` automatically — no
+config changes needed.
 
-1. Create `src/js/main.js`.
-2. Add passthrough copy in `eleventy.config.js`:
+Include the script in `src/_includes/layouts/base.html` or a page:
 
-   ```js
-   eleventyConfig.addPassthroughCopy('src/js');
-   ```
-
-3. Include the script in `src/_includes/layouts/base.html` or a page:
-
-   ```html
-   <script src="{{ page | rootPath }}js/main.js" defer></script>
-   ```
-
-4. Restart `pnpm dev` so Eleventy picks up the configuration change.
+```html
+<script src="{{ page | rootPath }}js/main.js" defer></script>
+```
 
 ### Add or change fonts
 
-1. Add `.woff2` files to `src/fonts/<Family>/`.
+The starter includes a self-hosted **Nunito** example in `src/fonts/Nunito/` and matching `@font-face` rules in
+`src/css/style.css`. Font files are copied to `dist/fonts/` automatically — no config changes needed.
+
+To add or replace a font:
+
+1. Put the font files into `src/fonts/<Family>/` (for example `src/fonts/Inter/Inter-Regular.woff2`).
 2. Add matching `@font-face` rules to `src/css/style.css` using relative URLs:
 
    ```css
    @font-face {
-     font-family: 'Nunito';
-     src: url('../fonts/Nunito/Nunito-Regular.woff2') format('woff2');
+     font-family: 'Inter';
+     src: url('../fonts/Inter/Inter-Regular.woff2') format('woff2');
      font-weight: 400;
      font-style: normal;
      font-display: swap;
    }
    ```
 
-3. Ensure the family is applied (`body { font-family: ... }` in `@layer base`, or a `--font-sans` theme token).
-4. Rebuild CSS (`pnpm dev:css` or `pnpm build:css`). The font folder is copied by the `src/fonts` passthrough, so no
-   extra Eleventy configuration is needed.
+3. Apply the font family in `src/css/style.css` — via `@theme` (recommended) or `@layer base`:
 
-Note: font weights in `@font-face` must match the actual files (for example `Nunito-ExtraBold.woff2` is weight `800`,
-while `Nunito-Black.woff2` is `900`). Keep URLs relative (`../fonts/...`) so they resolve correctly from
-`dist/css/style.css`.
+   ```css
+   @theme {
+     --font-sans: 'Inter', system-ui, sans-serif;
+   }
+   ```
+
+4. Rebuild CSS (`pnpm dev:css` or `pnpm build:css`).
+
+Notes:
+
+- Keep URLs relative (`../fonts/...`) so they resolve correctly from `dist/css/style.css` when opened via `file://`,
+  served from the root, or hosted under a subpath.
+- To replace Nunito, update the `@layer base` `body` rule and the `@font-face` declarations in `src/css/style.css`.
+- Declare only the weights and styles you actually use, and make sure `font-weight` matches the actual font file (for
+  example ExtraBold is `800`, Black is `900`).
+- Include the required font license (for example `OFL.txt` for SIL Open Font License fonts) in the font directory.
 
 ### Customize the Tailwind theme
 
@@ -422,6 +467,23 @@ eleventyConfig.setServerOptions({
   interfaces; this option controls the printed addresses.
 - If another device cannot connect, see [Troubleshooting](#troubleshooting).
 
+### Replace the test favicon
+
+The boilerplate ships with a generic test favicon:
+
+- `src/favicon.svg` — vector icon (rounded dark square with a light "E").
+- `src/favicon.ico` — ICO fallback containing 16×16 and 32×32 images.
+
+Both files are copied to `dist/` by passthrough copy and linked in `src/_includes/layouts/base.html`:
+
+```html
+<link rel="icon" href="{{ page | rootPath }}favicon.ico" sizes="any" />
+<link rel="icon" href="{{ page | rootPath }}favicon.svg" type="image/svg+xml" />
+```
+
+To replace it, overwrite both files (keep the same names), or update the links and passthrough mapping if you rename
+them. If browsers keep showing the old icon, hard-refresh or clear the favicon cache.
+
 ## Build Output and Deployment
 
 Run `pnpm build` to produce a self-contained static site in `dist/`:
@@ -431,9 +493,11 @@ dist/
 ├── index.html
 ├── css/
 │   └── style.css
-├── fonts/
-│   └── Nunito/
-└── images/
+├── fonts/          # Copied from src/fonts/ (Nunito included)
+├── images/         # If src/images/ contains files
+├── js/             # If src/js/ contains files
+├── favicon.ico
+└── favicon.svg
 ```
 
 - `dist/` is cleaned before every build, so deleted templates and assets do not linger.
@@ -448,9 +512,8 @@ Deployment settings for common static hosts:
 | Build command    | `pnpm build` |
 | Output directory | `dist`       |
 
-> Note: `src/images/favicon/site.webmanifest` currently references icons with root-absolute paths
-> (`/images/favicon/...`). If you deploy to a subpath (for example a GitHub Pages project site), update those paths to
-> match your base URL.
+> Note: if you add a `site.webmanifest`, use relative icon paths so it keeps working when the site is opened from disk
+> or deployed under a subpath.
 
 ## Troubleshooting
 
@@ -491,10 +554,17 @@ Node.js 25+ no longer bundles Corepack, but older Corepack shims may remain in t
 
 ### Fonts do not load from `dist/`
 
-- Verify that `src/fonts/Nunito/*.woff2` exists and that the build copies them to `dist/fonts/Nunito/`.
-- Ensure `@font-face` URLs are relative: `url('../fonts/Nunito/...')`. Absolute `/fonts/...` URLs fail when opening
-  `dist/index.html` from disk or hosting under a subpath.
+- Verify that the font files exist under `src/fonts/` and are copied to `dist/fonts/` (passthrough copy is enabled by
+  default).
+- Ensure `@font-face` URLs are relative: `url('../fonts/Family/File.woff2')`. Absolute `/fonts/...` URLs fail when
+  opening `dist/index.html` from disk or hosting under a subpath.
 - Rebuild CSS after editing font declarations (`pnpm dev:css` or `pnpm build:css`).
+
+### Favicon does not update
+
+- Confirm `dist/favicon.ico` and `dist/favicon.svg` are generated by `pnpm build`.
+- Check that `src/_includes/layouts/base.html` still contains the `<link rel="icon" ...>` tags.
+- Clear the browser favicon cache or hard-refresh the page.
 
 ### CSS changes do not trigger live reload
 
@@ -516,6 +586,5 @@ Node.js 25+ no longer bundles Corepack, but older Corepack shims may remain in t
 
 ## License
 
-- Project code is licensed under the **ISC License** (see `package.json`).
-- The self-hosted **Nunito** font family is distributed under the **SIL Open Font License 1.1**.
-- Image and brand assets belong to their respective owners.
+Project code is licensed under the **ISC License** (see `package.json`). Any images, fonts, or other third-party assets
+you add to a project built from this boilerplate remain subject to their respective licenses.

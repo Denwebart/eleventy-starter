@@ -18,8 +18,13 @@ export default function (eleventyConfig) {
     watch: ['dist/css/**/*.css'],
   });
 
-  eleventyConfig.addPassthroughCopy('src/images');
-  eleventyConfig.addPassthroughCopy('src/fonts');
+  eleventyConfig.addPassthroughCopy('src/images', { dot: false });
+  eleventyConfig.addPassthroughCopy('src/fonts', { dot: false });
+  eleventyConfig.addPassthroughCopy('src/js', { dot: false });
+  eleventyConfig.addPassthroughCopy({
+    'src/favicon.ico': 'favicon.ico',
+    'src/favicon.svg': 'favicon.svg',
+  });
 
   eleventyConfig.addFilter('rootPath', function (page) {
     const depth = (page.url.match(/\//g) || []).length - 1;

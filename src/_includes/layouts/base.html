@@ -1,13 +1,15 @@
 ---
-title: Мой сайт
+title: My Site
 ---
 
 <!doctype html>
-<html lang="uk">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{{ title }}</title>
+    <link rel="icon" href="{{ page | rootPath }}favicon.ico" sizes="any" />
+    <link rel="icon" href="{{ page | rootPath }}favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="{{ page | rootPath }}css/style.css" />
   </head>
   <body>
