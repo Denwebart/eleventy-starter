@@ -2,20 +2,30 @@
   "name": "eleventy",
   "type": "module",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Eleventy 3 + Tailwind CSS v4 starter template",
+  "private": true,
   "scripts": {
-    "dev": "start chrome http://localhost:8080 & run-p dev:11ty dev:css",
+    "dev": "run-p dev:11ty dev:css",
     "dev:11ty": "eleventy --serve",
-    "dev:css": "tailwindcss -i ./src/css/style.css -o ./dist/css/style.css --watch",
-    "build": "run-s build:css build:11ty",
+    "dev:css": "tailwindcss -i ./src/css/style.css -o ./dist/css/style.css --watch --minify",
+    "build": "run-s clean build:css build:11ty",
     "build:css": "tailwindcss -i ./src/css/style.css -o ./dist/css/style.css --minify",
-    "build:11ty": "eleventy"
+    "build:11ty": "eleventy",
+    "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "eleventy",
+    "tailwindcss",
+    "static-site",
+    "starter"
+  ],
   "license": "ISC",
   "packageManager": "pnpm@10.33.3",
+  "engines": {
+    "node": ">=20.19"
+  },
   "devDependencies": {
     "@11ty/eleventy": "^3.1.8",
     "@tailwindcss/cli": "^4.3.5",

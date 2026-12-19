@@ -1,7 +1,5 @@
 # build output
 dist/
-# generated types
-.astro/
 
 # dependencies
 node_modules/
@@ -18,8 +16,10 @@ pnpm-debug.log*
 .env
 .env.production
 
-# macOS-specific files
+# OS files
 .DS_Store
+Thumbs.db
 
-# jetbrains setting folder
+# editors
+.vscode/
 .idea/

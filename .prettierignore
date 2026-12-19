@@ -1,2 +1,4 @@
 *.min.js
 *.min.css
+dist/
+pnpm-lock.yaml
