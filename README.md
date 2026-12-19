@@ -396,8 +396,9 @@ Include the script in `src/_includes/layouts/base.html` or a page:
 
 ### Add or change fonts
 
-The starter includes a self-hosted **Nunito** example in `src/fonts/Nunito/` and matching `@font-face` rules in
-`src/css/style.css`. Font files are copied to `dist/fonts/` automatically — no config changes needed.
+The starter includes a self-hosted **Nunito** example in `src/fonts/Nunito/`, with `@font-face` rules and a
+`--font-sans` theme token in `src/css/style.css`. Font files are copied to `dist/fonts/` automatically — no config
+changes needed.
 
 To add or replace a font:
 
@@ -428,7 +429,8 @@ Notes:
 
 - Keep URLs relative (`../fonts/...`) so they resolve correctly from `dist/css/style.css` when opened via `file://`,
   served from the root, or hosted under a subpath.
-- To replace Nunito, update the `@layer base` `body` rule and the `@font-face` declarations in `src/css/style.css`.
+- To replace Nunito, update the `@theme` `--font-sans` token, the `@layer base` `body` rule, and the `@font-face`
+  declarations in `src/css/style.css`.
 - Declare only the weights and styles you actually use, and make sure `font-weight` matches the actual font file (for
   example ExtraBold is `800`, Black is `900`).
 - Include the required font license (for example `OFL.txt` for SIL Open Font License fonts) in the font directory.
@@ -586,5 +588,6 @@ Node.js 25+ no longer bundles Corepack, but older Corepack shims may remain in t
 
 ## License
 
-Project code is licensed under the **ISC License** (see `package.json`). Any images, fonts, or other third-party assets
+Project code is licensed under the **ISC License** (see `package.json`). The bundled **Nunito** font is distributed
+under the **SIL Open Font License 1.1** (see `src/fonts/Nunito/OFL.txt`). Any images, fonts, or other third-party assets
 you add to a project built from this boilerplate remain subject to their respective licenses.

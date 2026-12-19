@@ -1,5 +1,9 @@
 @import 'tailwindcss';
 
+@theme {
+  --font-sans: 'Nunito', system-ui, sans-serif;
+}
+
 /*
  * Tailwind CSS v4 uses CSS-first configuration.
  * Add your theme tokens, custom utilities, and base styles here, for example:
